@@ -8,9 +8,9 @@ import {
   CardHeader,
 } from "~/components/ui/card";
 import { CourseImage } from "~/components/course-image";
-import type { FeaturedCourse } from "~/modules/landing/index.server";
+import type { NewestCourse } from "~/modules/landing/index.server";
 
-export function NewestCourses({ courses }: { courses: FeaturedCourse[] }) {
+export function NewestCourses({ courses }: { courses: NewestCourse[] }) {
   if (courses.length === 0) return null;
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
@@ -37,7 +37,7 @@ export function NewestCourses({ courses }: { courses: FeaturedCourse[] }) {
   );
 }
 
-function CourseCard({ course }: { course: FeaturedCourse }) {
+function CourseCard({ course }: { course: NewestCourse }) {
   return (
     <Link to={`/courses/${course.slug}`} className="group">
       <Card className="h-full overflow-hidden pt-0 transition-shadow group-hover:shadow-md">

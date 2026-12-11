@@ -3,17 +3,17 @@ import { ArrowRight, BookOpen, Sparkles, User } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { CourseImage } from "~/components/course-image";
 import type {
-  FeaturedCourse,
+  NewestCourse,
   LandingStats,
 } from "~/modules/landing/index.server";
 
 export function Hero({
   stats,
-  spotlight,
+  newest,
   signedIn,
 }: {
   stats: LandingStats;
-  spotlight: FeaturedCourse[];
+  newest: NewestCourse[];
   signedIn: boolean;
 }) {
   return (
@@ -40,7 +40,7 @@ export function Hero({
           <HeroActions signedIn={signedIn} />
           <StatRow stats={stats} />
         </div>
-        <CourseStack courses={spotlight} />
+        <CourseStack courses={newest} />
       </div>
     </section>
   );
@@ -87,7 +87,7 @@ function StatRow({ stats }: { stats: LandingStats }) {
   );
 }
 
-function CourseStack({ courses }: { courses: FeaturedCourse[] }) {
+function CourseStack({ courses }: { courses: NewestCourse[] }) {
   const [front, ...behind] = courses;
   if (!front) return null;
   return (
@@ -114,7 +114,7 @@ function CourseStack({ courses }: { courses: FeaturedCourse[] }) {
   );
 }
 
-function SpotlightCard({ course }: { course: FeaturedCourse }) {
+function SpotlightCard({ course }: { course: NewestCourse }) {
   return (
     <Link
       to={`/courses/${course.slug}`}

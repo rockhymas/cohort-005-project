@@ -34,7 +34,7 @@ export function meta() {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const { stats, featuredCourses } = landing.get();
+  const { stats, newestCourses } = landing.get();
   const users = getAllUsers();
   const currentUserId = await getCurrentUserId(request);
   const currentUser = currentUserId ? getUserById(currentUserId) : null;
@@ -43,7 +43,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
   return {
     stats,
-    featuredCourses,
+    newestCourses,
     users: users.map((u) => ({ id: u.id, name: u.name, role: u.role })),
     currentUser: currentUser
       ? { id: currentUser.id, name: currentUser.name, role: currentUser.role }
@@ -57,7 +57,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 export default function Home({ loaderData }: Route.ComponentProps) {
   const {
     stats,
-    featuredCourses,
+    newestCourses,
     users,
     currentUser,
     devCountry,
@@ -128,10 +128,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <main>
         <Hero
           stats={stats}
-          spotlight={featuredCourses}
+          newest={newestCourses}
           signedIn={currentUser !== null}
         />
-        <NewestCourses courses={featuredCourses} />
+        <NewestCourses courses={newestCourses} />
       </main>
 
       <SiteFooter signedIn={currentUser !== null} />

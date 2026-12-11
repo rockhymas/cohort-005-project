@@ -3,7 +3,7 @@ import { createTestDb, seedBaseData, type TestDb } from "~/test/setup";
 import * as schema from "~/db/schema";
 import { CourseStatus, UserRole } from "~/db/schema";
 import { markdown } from "~/lib/text";
-import { createLanding, FEATURED_COURSE_LIMIT } from "../index.server";
+import { createLanding, NEWEST_COURSE_LIMIT } from "../index.server";
 
 let db: TestDb;
 let instructorId: number;
@@ -131,15 +131,15 @@ describe("stats", () => {
 
     expect(landingPage()).toEqual({
       stats: { courses: 0, lessons: 0, instructors: 0, categories: 0 },
-      featuredCourses: [],
+      newestCourses: [],
     });
   });
 });
 
-// ─── Featured courses ───
+// ─── Newest courses ───
 
-describe("featuredCourses", () => {
-  it(`lists the ${FEATURED_COURSE_LIMIT} newest published courses, newest first`, () => {
+describe("newestCourses", () => {
+  it(`lists the ${NEWEST_COURSE_LIMIT} newest published courses, newest first`, () => {
     db.delete(schema.courses).run();
     addCourse("Oldest", { createdAt: "2020-01-01T00:00:00.000Z" });
     addCourse("Newest", { createdAt: "2026-06-03T00:00:00.000Z" });
@@ -150,7 +150,7 @@ describe("featuredCourses", () => {
     });
     addCourse("Second newest", { createdAt: "2026-06-02T00:00:00.000Z" });
 
-    expect(landingPage().featuredCourses.map((c) => c.title)).toEqual([
+    expect(landingPage().newestCourses.map((c) => c.title)).toEqual([
       "Newest",
       "Second newest",
       "Middle",
@@ -163,7 +163,7 @@ describe("featuredCourses", () => {
     addCourse("First added", { createdAt: at });
     addCourse("Second added", { createdAt: at });
 
-    expect(landingPage().featuredCourses.map((c) => c.title)).toEqual([
+    expect(landingPage().newestCourses.map((c) => c.title)).toEqual([
       "Second added",
       "First added",
     ]);
@@ -178,7 +178,7 @@ describe("featuredCourses", () => {
     addLessons(small, [1]);
 
     expect(
-      landingPage().featuredCourses.map((c) => [c.title, c.lessonCount])
+      landingPage().newestCourses.map((c) => [c.title, c.lessonCount])
     ).toEqual([
       ["Big", 7],
       ["Small", 1],
@@ -187,7 +187,7 @@ describe("featuredCourses", () => {
   });
 
   it("carries what a course card shows", () => {
-    expect(landingPage().featuredCourses).toEqual([
+    expect(landingPage().newestCourses).toEqual([
       {
         id: baseCourseId,
         title: "Test Course",

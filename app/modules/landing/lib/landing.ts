@@ -12,7 +12,7 @@ import {
 
 export type Db = BetterSQLite3Database<typeof schema>;
 
-export const FEATURED_COURSE_LIMIT = 3;
+export const NEWEST_COURSE_LIMIT = 3;
 
 export type LandingStats = {
   courses: number;
@@ -21,7 +21,7 @@ export type LandingStats = {
   categories: number;
 };
 
-export type FeaturedCourse = {
+export type NewestCourse = {
   id: number;
   title: string;
   slug: string;
@@ -34,7 +34,7 @@ export type FeaturedCourse = {
 
 export type LandingPage = {
   stats: LandingStats;
-  featuredCourses: FeaturedCourse[];
+  newestCourses: NewestCourse[];
 };
 
 const published = eq(courses.status, CourseStatus.Published);
@@ -42,7 +42,7 @@ const published = eq(courses.status, CourseStatus.Published);
 export function getLandingPage(db: Db): LandingPage {
   return {
     stats: getStats(db),
-    featuredCourses: getFeaturedCourses(db),
+    newestCourses: getNewestCourses(db),
   };
 }
 
@@ -68,7 +68,7 @@ function getStats(db: Db): LandingStats {
   return { ...courseTotals, lessons: lessonTotal.lessons };
 }
 
-function getFeaturedCourses(db: Db): FeaturedCourse[] {
+function getNewestCourses(db: Db): NewestCourse[] {
   const newest = db
     .select({
       id: courses.id,
@@ -84,7 +84,7 @@ function getFeaturedCourses(db: Db): FeaturedCourse[] {
     .innerJoin(categories, eq(courses.categoryId, categories.id))
     .where(published)
     .orderBy(desc(courses.createdAt), desc(courses.id))
-    .limit(FEATURED_COURSE_LIMIT)
+    .limit(NEWEST_COURSE_LIMIT)
     .all();
 
   const lessonCounts = countLessonsByCourse(
