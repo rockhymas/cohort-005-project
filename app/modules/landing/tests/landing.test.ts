@@ -89,6 +89,14 @@ function addLessons(courseId: number, perModule: number[]) {
   });
 }
 
+function unpublishEveryCourse() {
+  db.update(schema.courses).set({ status: CourseStatus.Draft }).run();
+}
+
+function removeEveryCourse() {
+  db.delete(schema.courses).run();
+}
+
 const landingPage = () => createLanding(db).get();
 
 // ─── Stats ───
@@ -127,7 +135,7 @@ describe("stats", () => {
   });
 
   it("reports zeros when nothing is published", () => {
-    db.update(schema.courses).set({ status: CourseStatus.Draft }).run();
+    unpublishEveryCourse();
 
     expect(landingPage()).toEqual({
       stats: { courses: 0, lessons: 0, instructors: 0, categories: 0 },
@@ -140,7 +148,7 @@ describe("stats", () => {
 
 describe("newestCourses", () => {
   it(`lists the ${NEWEST_COURSE_LIMIT} newest published courses, newest first`, () => {
-    db.delete(schema.courses).run();
+    removeEveryCourse();
     addCourse("Oldest", { createdAt: "2020-01-01T00:00:00.000Z" });
     addCourse("Newest", { createdAt: "2026-06-03T00:00:00.000Z" });
     addCourse("Middle", { createdAt: "2026-06-01T00:00:00.000Z" });
@@ -158,7 +166,7 @@ describe("newestCourses", () => {
   });
 
   it("breaks a tie in creation time by the later course", () => {
-    db.delete(schema.courses).run();
+    removeEveryCourse();
     const at = "2026-06-01T00:00:00.000Z";
     addCourse("First added", { createdAt: at });
     addCourse("Second added", { createdAt: at });
@@ -170,7 +178,7 @@ describe("newestCourses", () => {
   });
 
   it("gives each course its own lesson count, and zero when it has none", () => {
-    db.delete(schema.courses).run();
+    removeEveryCourse();
     const big = addCourse("Big", { createdAt: "2026-06-03T00:00:00.000Z" });
     const small = addCourse("Small", { createdAt: "2026-06-02T00:00:00.000Z" });
     addCourse("Empty", { createdAt: "2026-06-01T00:00:00.000Z" });
