@@ -1,7 +1,8 @@
 import { Link } from "react-router";
-import { ArrowRight, BookOpen, Sparkles, User } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { CourseImage } from "~/components/course-image";
+import { CourseByline } from "~/components/landing/course-byline";
 import type {
   NewestCourse,
   LandingStats,
@@ -133,14 +134,7 @@ function SpotlightCard({ course }: { course: NewestCourse }) {
           {course.title}
         </p>
         <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <User className="size-3" />
-            {course.instructorName}
-          </span>
-          <span className="flex items-center gap-1">
-            <BookOpen className="size-3" />
-            {course.lessonCount} lessons
-          </span>
+          <CourseByline course={course} />
         </div>
       </div>
     </Link>
